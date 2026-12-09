@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Mobile Bazar user account with role, region, language preference, and contact details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User full name or display name." },
+        "email": { "type": "string", "description": "Verified Google account email." },
+        "phoneNumber": { "type": "string", "description": "Optional phone number for order coordination." },
+        "role": { "type": "string", "enum": ["BUYER", "SELLER", "ADMIN"], "description": "Account role." },
+        "country": { "type": "string", "enum": ["BD", "IN"], "description": "User country code." },
+        "currency": { "type": "string", "enum": ["BDT", "INR"], "description": "Preferred currency." },
+        "city": { "type": "string", "description": "City in Bangladesh or India." },
+        "shopName": { "type": "string", "description": "Optional store or shop name for sellers." },
+        "preferredLanguage": { "type": "string", "enum": ["BN", "EN"], "description": "Preferred UI language (Bengali default or English)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "displayName", "role", "country", "currency", "city", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin UID." },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "PhoneListing": {
+      "title": "PhoneListing",
+      "description": "Standard (New/Used) or Dead Phone listing submitted by a seller and inspected/approved by an admin.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "description": "Seller Firebase Auth UID." },
+        "sellerName": { "type": "string", "description": "Seller display or shop name." },
+        "brand": { "type": "string", "description": "Phone manufacturer brand." },
+        "model": { "type": "string", "description": "Phone model name." },
+        "condition": { "type": "string", "enum": ["NEW", "USED"], "description": "Device condition." },
+        "listingCategory": { "type": "string", "enum": ["STANDARD", "DEAD_PHONE"], "description": "Marketplace category." },
+        "damageType": {
+          "type": "string",
+          "enum": ["COMPLETELY_DEAD", "MOTHERBOARD_FAULT", "DISPLAY_BROKEN", "WATER_DAMAGED", "CHARGING_FAULT", "PARTS_ONLY"],
+          "description": "Fault category for Dead Phone Buy & Sell."
+        },
+        "imei": { "type": "string", "description": "15-digit IMEI for ownership and admin verification." },
+        "country": { "type": "string", "enum": ["BD", "IN"], "description": "Country market." },
+        "currency": { "type": "string", "enum": ["BDT", "INR"], "description": "Listing currency." },
+        "price": { "type": "integer", "description": "Final selling price (or seller expected price before admin approval)." },
+        "purchasePrice": { "type": "integer", "description": "Wholesale/purchase cost price per unit for profit calculation." },
+        "discountAmount": { "type": "integer", "description": "Discount per unit offered on selling price." },
+        "gstRatePct": { "type": "integer", "description": "GST tax rate percentage (0, 5, 12, 18, 28)." },
+        "stockQty": { "type": "integer", "description": "Available stock quantity in inventory." },
+        "lowStockThreshold": { "type": "integer", "description": "Low stock warning threshold." },
+        "storageGb": { "type": "integer", "description": "Storage capacity in GB." },
+        "ramGb": { "type": "integer", "description": "RAM capacity in GB." },
+        "color": { "type": "string", "description": "Device color." },
+        "city": { "type": "string", "description": "Seller city." },
+        "batteryHealthPct": { "type": "integer", "description": "Optional battery health percentage." },
+        "warrantyMonths": { "type": "integer", "description": "Remaining warranty in months." },
+        "boxIncluded": { "type": "boolean", "description": "Whether original box and charger are included." },
+        "negotiable": { "type": "boolean", "description": "Whether asking price is negotiable." },
+        "description": { "type": "string", "description": "Detailed faults, condition, and accessories description." },
+        "imagePreset": { "type": "string", "enum": ["FLAGSHIP", "MIDRANGE"], "description": "Fallback visual preset key." },
+        "thumbnailBase64": { "type": "string", "description": "Primary compressed device photo base64." },
+        "photosBase64": { "type": "array", "description": "Up to 4 compressed device photos in base64." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SOLD"], "description": "Inspection & approval lifecycle status." },
+        "physicalReceived": { "type": "boolean", "description": "Whether Admin physically received the device for inspection." },
+        "ownershipVerified": { "type": "boolean", "description": "Whether Admin verified seller ownership." },
+        "imeiVerified": { "type": "boolean", "description": "Whether Admin verified clean IMEI status." },
+        "inspectionNotes": { "type": "string", "description": "Physical inspection findings recorded by Admin." },
+        "geminiSuggestedPrice": { "type": "integer", "description": "Price suggested by Gemini AI." },
+        "geminiPriceNote": { "type": "string", "description": "Gemini AI valuation reasoning." },
+        "chatgptSuggestedPrice": { "type": "integer", "description": "Price suggested by ChatGPT AI." },
+        "chatgptPriceNote": { "type": "string", "description": "ChatGPT AI valuation reasoning." },
+        "adminApprovedPrice": { "type": "integer", "description": "Final selling price set or approved by Admin." },
+        "rejectionReason": { "type": "string", "description": "Optional feedback from admin if rejected." },
+        "reviewedBy": { "type": "string", "description": "Admin UID who inspected and reviewed the listing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when submitted." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "sellerId", "sellerName", "brand", "model", "condition", "country", "currency",
+        "price", "storageGb", "ramGb", "color", "city", "warrantyMonths",
+        "boxIncluded", "negotiable", "description", "imagePreset", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved phone listing in a user's personal wishlist.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "description": "Referenced listing ID." },
+        "brand": { "type": "string", "description": "Phone brand." },
+        "model": { "type": "string", "description": "Phone model." },
+        "price": { "type": "integer", "description": "Price snapshot." },
+        "currency": { "type": "string", "enum": ["BDT", "INR"], "description": "Currency." },
+        "country": { "type": "string", "enum": ["BD", "IN"], "description": "Country." },
+        "condition": { "type": "string", "enum": ["NEW", "USED"], "description": "Condition." },
+        "listingCategory": { "type": "string", "enum": ["STANDARD", "DEAD_PHONE"], "description": "Listing category." },
+        "imagePreset": { "type": "string", "enum": ["FLAGSHIP", "MIDRANGE"], "description": "Visual preset." },
+        "thumbnailBase64": { "type": "string", "description": "Optional compressed photo." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when saved." }
+      },
+      "required": ["listingId", "brand", "model", "price", "currency", "country", "condition", "imagePreset", "createdAt"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Buyer order with bKash/PhonePe/COD payment, GST billing, delivery tracking, returns, and refunds.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "description": "Target phone listing ID." },
+        "listingTitle": { "type": "string", "description": "Brand and model summary." },
+        "listingCategory": { "type": "string", "enum": ["STANDARD", "DEAD_PHONE"], "description": "Category snapshot." },
+        "buyerId": { "type": "string", "description": "Buyer Firebase Auth UID." },
+        "buyerName": { "type": "string", "description": "Buyer display name." },
+        "sellerId": { "type": "string", "description": "Seller Firebase Auth UID." },
+        "sellerName": { "type": "string", "description": "Seller display or shop name." },
+        "price": { "type": "integer", "description": "Final order amount in listing currency." },
+        "quantity": { "type": "integer", "description": "Ordered unit quantity." },
+        "unitPrice": { "type": "integer", "description": "Unit selling price before discount and GST." },
+        "discountAmount": { "type": "integer", "description": "Discount amount applied." },
+        "gstRatePct": { "type": "integer", "description": "GST tax rate percentage." },
+        "gstAmount": { "type": "integer", "description": "Calculated GST tax amount." },
+        "finalTotal": { "type": "integer", "description": "Final payable total after discount and GST." },
+        "invoiceNumber": { "type": "string", "description": "Generated invoice reference number." },
+        "currency": { "type": "string", "enum": ["BDT", "INR"], "description": "Order currency." },
+        "country": { "type": "string", "enum": ["BD", "IN"], "description": "Order region." },
+        "deliveryCity": { "type": "string", "description": "Buyer city for pickup or delivery." },
+        "deliveryAddress": { "type": "string", "description": "Full delivery street address." },
+        "contactPhone": { "type": "string", "description": "Buyer contact phone number." },
+        "buyerNote": { "type": "string", "description": "Optional note from buyer." },
+        "paymentMethod": { "type": "string", "enum": ["BKASH", "PHONEPE", "COD"], "description": "Selected payment gateway/method." },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"], "description": "Payment state." },
+        "paymentReference": { "type": "string", "description": "bKash TrxID or PhonePe UTR reference." },
+        "trackingNote": { "type": "string", "description": "Courier and tracking details." },
+        "returnReason": { "type": "string", "description": "Reason submitted by buyer for return/refund." },
+        "refundAmount": { "type": "integer", "description": "Refunded amount in order currency." },
+        "refundNote": { "type": "string", "description": "Admin/seller refund resolution note." },
+        "status": {
+          "type": "string",
+          "enum": ["REQUESTED", "CONFIRMED", "SHIPPED", "DELIVERED", "COMPLETED", "CANCELLED", "RETURN_REQUESTED", "RETURN_APPROVED", "REFUNDED"],
+          "description": "Order, delivery, return, and refund lifecycle state."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when placed." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": [
+        "listingId", "listingTitle", "buyerId", "buyerName", "sellerId", "sellerName",
+        "price", "currency", "country", "deliveryCity", "contactPhone", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "InvoiceRecord": {
+      "title": "InvoiceRecord",
+      "description": "Tax invoice and retail bill generated for a Mobile Bazar order or direct shop sale.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "description": "Unique formatted invoice number." },
+        "issuerId": { "type": "string", "description": "Seller or Admin UID who generated the invoice." },
+        "issuerName": { "type": "string", "description": "Issuer display name." },
+        "shopName": { "type": "string", "description": "Optional shop or store name." },
+        "orderId": { "type": "string", "description": "Linked marketplace order ID if applicable." },
+        "listingId": { "type": "string", "description": "Linked inventory listing ID if applicable." },
+        "buyerId": { "type": "string", "description": "Buyer UID if linked to a registered buyer." },
+        "brand": { "type": "string", "description": "Mobile phone brand." },
+        "model": { "type": "string", "description": "Mobile phone model name." },
+        "imei": { "type": "string", "description": "Optional IMEI number on invoice." },
+        "customerName": { "type": "string", "description": "Customer full name." },
+        "customerPhone": { "type": "string", "description": "Customer mobile number." },
+        "customerAddress": { "type": "string", "description": "Optional customer address." },
+        "country": { "type": "string", "enum": ["BD", "IN"], "description": "Market country." },
+        "currency": { "type": "string", "enum": ["BDT", "INR"], "description": "Currency code." },
+        "quantity": { "type": "integer", "description": "Quantity sold." },
+        "purchasePrice": { "type": "integer", "description": "Unit purchase cost for internal margin tracking." },
+        "unitPrice": { "type": "integer", "description": "Unit selling price." },
+        "subtotal": { "type": "integer", "description": "unitPrice * quantity." },
+        "discountAmount": { "type": "integer", "description": "Total discount deducted." },
+        "gstRatePct": { "type": "integer", "description": "GST rate percentage." },
+        "gstAmount": { "type": "integer", "description": "Calculated GST amount." },
+        "finalTotal": { "type": "integer", "description": "Final net payable total." },
+        "paymentMethod": { "type": "string", "enum": ["BKASH", "PHONEPE", "COD"], "description": "Payment method." },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "REFUND_PENDING", "REFUNDED"], "description": "Payment status." },
+        "paymentReference": { "type": "string", "description": "Transaction ID or reference." },
+        "notes": { "type": "string", "description": "Optional invoice notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when issued." }
+      },
+      "required": [
+        "invoiceNumber", "issuerId", "issuerName", "brand", "model", "customerName", "customerPhone",
+        "country", "currency", "quantity", "unitPrice", "subtotal", "discountAmount",
+        "gstRatePct", "gstAmount", "finalTotal", "paymentMethod", "paymentStatus", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with role, language, and Bangladesh/India currency preferences."
+    },
+    "/users/{userId}/wishlist/{listingId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User-scoped wishlist subcollection."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist documents."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/PhoneListing" },
+      "description": "Mobile phone listings (Standard & Dead Phone Buy & Sell) with stock and GST pricing."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Buyer purchase orders with bKash/PhonePe payment, GST billing, delivery tracking, returns, and refunds."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/InvoiceRecord" },
+      "description": "Tax invoices and shop bills generated by sellers, admins, or orders."
+    }
+  }
+}

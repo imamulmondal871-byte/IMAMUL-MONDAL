@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Mobile Bazar</string>
+    <string name="tagline">Bangladesh &amp; India Mobile Marketplace</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="action_submit_listing">Submit for Approval</string>
+    <string name="action_place_order">Request Purchase</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_sign_out">Sign Out</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Mobile Bazar",
+  "description": "Mobile marketplace app for Bangladesh and India supporting BDT and INR currencies with Buyer, Seller, and Admin accounts powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
